@@ -2,8 +2,5 @@ import numpy as np
 
 def calculate_matrix_mean(matrix: list[list[float]], mode: str) -> list[float]:
     matrix = np.array(matrix)
-    if mode == "row":
-        means = matrix.mean(axis=1)
-    else:
-        means = matrix.mean(axis=0)
+    means = matrix.mean(axis=0 if mode == "column" else 1)
     return means.tolist()
